@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C Shivakumar — Embedded Systems Learner & Futuristic Student Portfolio</title>
+  <meta name="description" content="Futuristic personal portfolio of C Shivakumar, a first-year B.Tech student at Malla Reddy Deemed to be University (MRDU), exploring Python, Data Structures, and Embedded Systems." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+  <!-- Custom Futuristic Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="intro-locked">
+
+  <!-- ======================================================================
+       PERSISTENT FULL-VIEWPORT ANIMATED ENVIRONMENT
+       ====================================================================== -->
+  <div class="bg-stage" aria-hidden="true">
+    <div class="bg-smoke bg-smoke-1"></div>
+    <div class="bg-smoke bg-smoke-2"></div>
+    <div class="bg-grid-overlay"></div>
+    <canvas id="three-bg"></canvas>
+    <canvas id="circuit-bg"></canvas>
+    <div class="bg-scanlines"></div>
+  </div>
+  <div id="cursor-spotlight" class="cursor-spotlight" aria-hidden="true"></div>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ======================================================================
+       CINEMATIC ANIMATED OPENING SCREEN
+       ====================================================================== -->
+  <div id="intro-screen" class="intro-screen" role="dialog" aria-label="Portfolio introduction sequence">
+    <canvas id="intro-canvas" aria-hidden="true"></canvas>
+    <div class="intro-grid" aria-hidden="true"></div>
+    <div class="intro-smoke intro-smoke-1" aria-hidden="true"></div>
+    <div class="intro-smoke intro-smoke-2" aria-hidden="true"></div>
+
+    <div class="intro-hud-corner tl" aria-hidden="true"></div>
+    <div class="intro-hud-corner tr" aria-hidden="true"></div>
+    <div class="intro-hud-corner bl" aria-hidden="true"></div>
+    <div class="intro-hud-corner br" aria-hidden="true"></div>
+
+    <button id="intro-skip-btn" class="intro-skip-btn" type="button">
+      Skip Intro <i class="bi bi-chevron-right ms-1"></i>
+    </button>
+
+    <div class="intro-center">
+      <!-- Custom CS Monogram Logo with Radar & Laser Scanner -->
+      <div class="intro-logo-stage">
+        <div class="intro-ring intro-ring-outer"></div>
+        <div class="intro-ring intro-ring-mid"></div>
+        <div class="intro-ring intro-ring-inner"></div>
+        <div class="intro-radar-sweep"></div>
+        <div class="intro-scan-bar"></div>
+        <div id="intro-pulse-wave" class="intro-pulse-wave"></div>
+
+        <svg class="intro-monogram-svg" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="CS Monogram Logo">
+          <defs>
+            <linearGradient id="csGrad" x1="15" y1="15" x2="125" y2="125" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="45%" stop-color="#00f0ff" />
+              <stop offset="100%" stop-color="#2979ff" />
+            </linearGradient>
+          </defs>
+          <!-- Outer Hexagon Frame -->
+          <polygon class="logo-draw" points="70,8 124,39 124,101 70,132 16,101 16,39" stroke="url(#csGrad)" stroke-width="2.6" stroke-linejoin="round" fill="rgba(0,240,255,0.03)" />
+          <!-- Inner Circuit Corners -->
+          <polyline class="logo-draw" points="70,22 112,46 112,94 70,118 28,94 28,46 70,22" stroke="rgba(0,240,255,0.35)" stroke-width="1.2" fill="none" />
+          <!-- Stylized Letter C -->
+          <path class="logo-draw" d="M64 47 H46 L36 57 V83 L46 93 H64" stroke="url(#csGrad)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- Stylized Letter S -->
+          <path class="logo-draw" d="M104 51 H84 L76 59 V66 L84 71 H96 L104 76 V85 L96 93 H74" stroke="url(#csGrad)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- Circuit Pin Nodes -->
+          <circle cx="70" cy="8" r="3.5" fill="#00f0ff" />
+          <circle cx="124" cy="39" r="3" fill="#3d9bff" />
+          <circle cx="124" cy="101" r="3" fill="#00f0ff" />
+          <circle cx="70" cy="132" r="3.5" fill="#3d9bff" />
+          <circle cx="16" cy="101" r="3" fill="#00f0ff" />
+          <circle cx="16" cy="39" r="3" fill="#3d9bff" />
+        </svg>
+      </div>
+
+      <h1 id="intro-name" class="intro-name">C SHIVAKUMAR</h1>
+      <p id="intro-role" class="intro-role">Embedded Systems Learner</p>
+
+      <div class="intro-loader-wrap">
+        <div class="intro-loader-meta">
+          <span id="intro-loader-log">BOOTING NEURAL INTERFACE...</span>
+          <span id="intro-loader-percent" class="intro-loader-percent">0%</span>
+        </div>
+        <div class="intro-loader-track">
+          <div id="intro-loader-bar" class="intro-loader-bar"></div>
+        </div>
+        <div class="intro-loader-sub">MRDU • B.TECH FIRST YEAR • PORTFOLIO V1.0</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MAIN PORTFOLIO INTERFACE
+       ====================================================================== -->
+  <div class="site-wrapper">
+
+    <!-- STICKY GLASSMORPHIC NAVIGATION -->
+    <nav id="cyber-nav" class="navbar navbar-expand-xl cyber-nav">
+      <div class="container">
+        <a class="brand-mark text-decoration-none" href="#home">
+          <svg viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <polygon points="70,8 124,39 124,101 70,132 16,101 16,39" stroke="#00f0ff" stroke-width="4" fill="rgba(0,240,255,0.08)" />
+            <path d="M64 47 H46 L36 57 V83 L46 93 H64" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M104 51 H84 L76 59 V66 L84 71 H96 L104 76 V85 L96 93 H74" stroke="#00f0ff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>
+            SHIVAKUMAR
+            <span class="brand-sub">CS // MRDU</span>
+          </span>
+        </a>
+
+        <button class="navbar-toggler cyber-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <i class="bi bi-list fs-4"></i>
+        </button>
+
+        <div class="collapse navbar-collapse cyber-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto align-items-xl-center gap-xl-1 mb-3 mb-xl-0">
+            <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+            <li class="nav-item"><a class="nav-link" href="#journey">Journey</a></li>
+            <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+            <li class="nav-item"><a class="nav-link" href="#lab">Embedded Lab</a></li>
+            <li class="nav-item"><a class="nav-link" href="#vision">Vision</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          </ul>
+          <button id="replay-intro-btn" type="button" class="replay-intro-btn ms-xl-3">
+            <i class="bi bi-play-circle"></i> Replay Intro
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ==================================================================
+         1. HOME / HERO SECTION
+         ================================================================== -->
+    <section id="home" class="hero-section">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7">
+            <div class="hero-badge hero-anim">
+              <span class="eyebrow-dot"></span>
+              <span>B.Tech First Year • Malla Reddy Deemed to be University</span>
+            </div>
+
+            <h1 class="hero-title hero-anim">
+              C <span class="gradient-text">Shivakumar</span>
+            </h1>
+
+            <div class="hero-role-line hero-anim">
+              <i class="bi bi-cpu text-cyan"></i>
+              <span id="hero-role-rotator">Embedded Systems Learner</span>
+              <span class="hero-cursor" aria-hidden="true"></span>
+            </div>
+
+            <p class="hero-tagline hero-anim">
+              "Exploring Technology. Building Intelligence. Creating the Future."
+            </p>
+
+            <p class="hero-description hero-anim">
+              Aspiring technology developer currently building strong foundations in
+              <strong class="text-white">Python Programming</strong>,
+              <strong class="text-white">Data Structures</strong>, and
+              <strong class="text-white">Embedded Systems</strong> — bridging logical software with real-world electronic hardware.
+            </p>
+
+            <div class="d-flex flex-wrap gap-3 hero-anim">
+              <a href="#projects" class="btn-cyber-primary text-decoration-none">
+                <i class="bi bi-rocket-takeoff"></i> Explore Portfolio
+              </a>
+              <a href="#lab" class="btn-cyber-ghost text-decoration-none">
+                <i class="bi bi-motherboard"></i> Embedded Lab
+              </a>
+              <a href="#contact" class="btn-cyber-ghost text-decoration-none">
+                <i class="bi bi-chat-square-dots"></i> Connect
+              </a>
+            </div>
+
+            <div class="hero-metrics hero-anim">
+              <div class="hero-metric">
+                <span class="hero-metric-label">Status</span>
+                <span class="hero-metric-val text-cyan">Active Learner</span>
+              </div>
+              <div class="hero-metric">
+                <span class="hero-metric-label">University</span>
+                <span class="hero-metric-val">MRDU, Year 1</span>
+              </div>
+              <div class="hero-metric">
+                <span class="hero-metric-label">Core Focus</span>
+                <span class="hero-metric-val">Python • DSA • Embedded</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="hero-visual">
+              <div class="holo-stage">
+                <div class="holo-orbit-ring holo-orbit-1" aria-hidden="true"></div>
+                <div class="holo-orbit-ring holo-orbit-2" aria-hidden="true"></div>
+
+                <!-- Floating Telemetry Chips -->
+                <div class="holo-float-chip holo-chip-1">
+                  <i class="bi bi-terminal text-cyan"></i>
+                  <span>Python // Learning</span>
+                </div>
+                <div class="holo-float-chip holo-chip-2">
+                  <i class="bi bi-cpu-fill text-blue"></i>
+                  <span>MCU &amp; Sensors</span>
+                </div>
+                <div class="holo-float-chip holo-chip-3">
+                  <i class="bi bi-diagram-3 text-emerald"></i>
+                  <span>DSA Foundations</span>
+                </div>
+
+                <!-- Holographic Portrait Frame -->
+                <div class="holo-frame">
+                  <div class="holo-frame-inner">
+                    <img
+                      src="assets/images/profile-cutout.png"
+                      onerror="this.onerror=null; this.src='image.png'; this.classList.add('raw-photo-fallback');"
+                      alt="Portrait of C Shivakumar"
+                      class="holo-portrait"
+                    />
+                    <div class="holo-vignette" aria-hidden="true"></div>
+                    <div class="holo-footer-hud">
+                      <div>
+                        <div class="font-mono text-cyan" style="font-size: 0.65rem; letter-spacing: 0.14em;">IDENTITY // VERIFIED</div>
+                        <div class="font-heading fw-semibold text-white" style="font-size: 0.9rem;">C Shivakumar</div>
+                      </div>
+                      <span class="status-chip status-learning"><span class="status-dot"></span>B.Tech Y1</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="hero-scroll-cue text-decoration-none d-none d-md-flex">
+        <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+        <span>Scroll</span>
+      </a>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ==================================================================
+         2. ABOUT ME
+         ================================================================== -->
+    <section id="about" class="cyber-section">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <div class="section-eyebrow"><span class="eyebrow-dot"></span>01 // Profile &amp; Identity</div>
+          <h2 class="section-title">About <span class="gradient-text">Me</span></h2>
+          <p class="section-subtitle">
+            Driven by curiosity for how code powers intelligent machines, I am stepping into the world of software and embedded engineering from day one of my undergraduate journey.
+          </p>
+        </div>
+
+        <div class="row g-4 align-items-stretch">
+          <div class="col-lg-4 reveal-up">
+            <div class="glass-card hud-corners about-profile-card h-100">
+              <div class="glass-card-inner">
+                <div class="about-avatar-wrap">
+                  <img
+                    src="assets/images/profile-cutout.png"
+                    onerror="this.onerror=null; this.src='image.png';"
+                    alt="C Shivakumar headshot"
+                  />
+                </div>
+                <h3 class="font-heading fw-bold text-white fs-4 mb-1">C Shivakumar</h3>
+                <p class="font-mono text-cyan small mb-3">Embedded Systems Learner</p>
+
+                <div class="about-spec-row">
+                  <span class="about-spec-label">Program</span>
+                  <span class="about-spec-value">B.Tech (First Year)</span>
+                </div>
+                <div class="about-spec-row">
+                  <span class="about-spec-label">University</span>
+                  <span class="about-spec-value">MRDU</span>
+                </div>
+                <div class="about-spec-row">
+                  <span class="about-spec-label">Primary Role</span>
+                  <span class="about-spec-value text-cyan">Embedded Learner</span>
+                </div>
+                <div class="about-spec-row">
+                  <span class="about-spec-label">Focus Mode</span>
+                  <span class="about-spec-value text-emerald">Foundations &amp; Labs</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-8 d-flex flex-column gap-4">
+            <div class="glass-card hud-corners p-4 p-md-5 reveal-up">
+              <div class="glass-card-inner">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                  <span class="font-mono text-cyan small text-uppercase">System Overview // Student Bio</span>
+                  <span class="status-chip status-learning"><span class="status-dot"></span>Undergraduate • Year 1</span>
+                </div>
+                <p class="text-primary fs-6 mb-3">
+                  I am <strong class="text-white">C Shivakumar</strong>, a first-year undergraduate B.Tech student at
+                  <strong class="text-white">Malla Reddy Deemed to be University (MRDU)</strong>. My academic journey is centered around understanding how modern technology blends clean programming logic with smart electronic hardware.
+                </p>
+                <p class="text-secondary-cyber mb-4">
+                  As an <strong class="text-cyan">Embedded Systems Learner</strong>, I believe in honest, consistent growth. Rather than rushing past the basics, I am actively practicing Python fundamentals, exploring core Data Structures, and learning how microcontrollers and sensors interact with software to create intelligent real-world automation.
+                </p>
+
+                <div class="mb-2 font-mono text-muted-cyber small text-uppercase">Technical Interests</div>
+                <div class="d-flex flex-wrap gap-2">
+                  <span class="interest-pill"><i class="bi bi-code-slash text-cyan"></i> Python Programming</span>
+                  <span class="interest-pill"><i class="bi bi-diagram-3 text-blue"></i> Data Structures</span>
+                  <span class="interest-pill"><i class="bi bi-cpu text-cyan"></i> Embedded Systems</span>
+                  <span class="interest-pill"><i class="bi bi-hdd-network text-emerald"></i> Hardware-Software Integration</span>
+                  <span class="interest-pill"><i class="bi bi-stars text-blue"></i> Intelligent Technology</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="row g-4 flex-grow-1">
+              <div class="col-md-4 reveal-up">
+                <div class="glass-card tilt-card mindset-card">
+                  <div class="glass-card-inner">
+                    <div class="icon-box mb-3"><i class="bi bi-compass"></i></div>
+                    <h4 class="font-heading fs-5 fw-semibold text-white mb-2">Curiosity-Driven</h4>
+                    <p class="text-secondary-cyber small mb-0">Asking "how does this chip and code actually talk to each other?" before jumping to shortcuts.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4 reveal-up">
+                <div class="glass-card tilt-card mindset-card">
+                  <div class="glass-card-inner">
+                    <div class="icon-box mb-3"><i class="bi bi-tools"></i></div>
+                    <h4 class="font-heading fs-5 fw-semibold text-white mb-2">Hands-On Learner</h4>
+                    <p class="text-secondary-cyber small mb-0">Turning classroom logic into small Python scripts, algorithm dry-runs, and beginner circuit experiments.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4 reveal-up">
+                <div class="glass-card tilt-card mindset-card">
+                  <div class="glass-card-inner">
+                    <div class="icon-box mb-3"><i class="bi bi-lightning-charge"></i></div>
+                    <h4 class="font-heading fs-5 fw-semibold text-white mb-2">Future-Focused</h4>
+                    <p class="text-secondary-cyber small mb-0">Building step by step toward smart devices, automation, and intelligent edge systems.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ==================================================================
+         3. SKILLS & CURRENT LEARNING JOURNEY
+         ================================================================== -->
+    <section id="skills" class="cyber-section">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <div class="section-eyebrow"><span class="eyebrow-dot"></span>02 // Active Skill Matrix</div>
+          <h2 class="section-title">Skills &amp; <span class="gradient-text">Currently Learning</span></h2>
+          <p class="section-subtitle">
+            Every skill below reflects my genuine, active first-year learning journey — focused on building solid fundamentals rather than claiming mastery.
+          </p>
+        </div>
+
+        <div class="row g-4 mb-5">
+          <!-- Python Programming -->
+          <div class="col-lg-4 reveal-up">
+            <div class="glass-card tilt-card hud-corners skill-card">
+              <div class="glass-card-inner d-flex flex-column h-100">
+                <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                  <div class="icon-box"><i class="bi bi-filetype-py"></i></div>
+                  <span class="status-chip status-learning"><span class="status-dot"></span>Currently Learning</span>
+                </div>
+                <h3 class="font-heading fw-bold text-white fs-4 mb-1">Python Programming</h3>
+                <p class="text-secondary-cyber small mb-3">Developing clean coding habits, structured thinking, and problem-solving logic.</p>
+
+                <div class="mb-1">
+                  <div class="skill-progress-meta">
+                    <span>Foundations Progress</span>
+                    <span class="text-cyan">48% • Active</span>
+                  </div>
+                  <div class="skill-bar-track">
+                    <div class="skill-bar-fill" data-target="48"></div>
+                  </div>
+                </div>
+
+                <ul class="skill-topic-list">
+                  <li class="skill-topic-item"><i class="bi bi-terminal"></i> Programming fundamentals</li>
+                  <li class="skill-topic-item"><i class="bi bi-braces"></i> Variables and data types</li>
+                  <li class="skill-topic-item"><i class="bi bi-arrow-repeat"></i> Conditional statements and loops</li>
+                  <li class="skill-topic-item"><i class="bi bi-box"></i> Functions</li>
+                  <li class="skill-topic-item"><i class="bi bi-lightbulb"></i> Logic building and problem-solving</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Data Structures -->
+          <div class="col-lg-4 reveal-up">
+            <div class="glass-card tilt-card hud-corners skill-card">
+              <div class="glass-card-inner d-flex flex-column h-100">
+                <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                  <div class="icon-box"><i class="bi bi-diagram-3"></i></div>
+                  <span class="status-chip status-learning"><span class="status-dot"></span>Currently Learning</span>
+                </div>
+                <h3 class="font-heading fw-bold text-white fs-4 mb-1">Data Structures</h3>
+                <p class="text-secondary-cyber small mb-3">Understanding how data is organized, searched, sorted, and processed efficiently.</p>
+
+                <div class="mb-1">
+                  <div class="skill-progress-meta">
+                    <span>Core Concepts Progress</span>
+                    <span class="text-cyan">36% • Active</span>
+                  </div>
+                  <div class="skill-bar-track">
+                    <div class="skill-bar-fill" data-target="36"></div>
+                  </div>
+                </div>
+
+                <ul class="skill-topic-list">
+                  <li class="skill-topic-item"><i class="bi bi-list-ol"></i> Arrays and Lists</li>
+                  <li class="skill-topic-item"><i class="bi bi-layers"></i> Stacks and Queues</li>
+                  <li class="skill-topic-item"><i class="bi bi-link-45deg"></i> Linked Lists</li>
+                  <li class="skill-topic-item"><i class="bi bi-search"></i> Searching and Sorting</li>
+                  <li class="skill-topic-item"><i class="bi bi-cpu"></i> Algorithms and problem-solving</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Embedded Systems (Primary Interest) -->
+          <div class="col-lg-4 reveal-up">
+            <div class="glass-card tilt-card hud-corners skill-card">
+              <div class="glass-card-inner d-flex flex-column h-100">
+                <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                  <div class="icon-box"><i class="bi bi-cpu-fill"></i></div>
+                  <span class="status-chip status-learning"><span class="status-dot"></span>Primary Track • Learning</span>
+                </div>
+                <h3 class="font-heading fw-bold text-white fs-4 mb-1">Embedded Systems</h3>
+                <p class="text-secondary-cyber small mb-3">My core technical passion — connecting software intelligence directly to physical hardware.</p>
+
+                <div class="mb-1">
+                  <div class="skill-progress-meta">
+                    <span>Exploration Progress</span>
+                    <span class="text-cyan">42% • Active</span>
+                  </div>
+                  <div class="skill-bar-track">
+                    <div class="skill-bar-fill" data-target="42"></div>
+                  </div>
+                </div>
+
+                <ul class="skill-topic-list">
+                  <li class="skill-topic-item"><i class="bi bi-motherboard"></i> Embedded Systems fundamentals</li>
+                  <li class="skill-topic-item"><i class="bi bi-memory"></i> Microcontrollers</li>
+                  <li class="skill-topic-item"><i class="bi bi-broadcast"></i> Sensors and electronic components</li>
+                  <li class="skill-topic-item"><i class="bi bi-plug"></i> Hardware and software integration</li>
+                  <li class="skill-topic-item"><i class="bi bi-gear-wide-connected"></i> Smart devices and automation</li>
+                  <li class="skill-topic-item"><i class="bi bi-robot"></i> Exploring intelligent electronic systems</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Learning Sandbox Terminal -->
+        <div class="glass-card code-console reveal-up">
+          <div class="console-header">
+            <div class="d-flex align-items-center gap-3">
+              <div class="console-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span class="font-mono text-secondary-cyber small">learning_sandbox // interactive preview</span>
+            </div>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <button type="button" class="console-tab active" data-snippet="python">python_logic.py</button>
+              <button type="button" class="console-tab" data-snippet="dsa">stack_demo.py</button>
+              <button type="button" class="console-tab" data-snippet="embedded">sensor_loop.ino</button>
+              <button type="button" id="run-snippet-btn" class="btn-cyber-primary py-1 px-3" style="font-size: 0.7rem;">
+                <i class="bi bi-play-fill"></i> Run Demo
+              </button>
+            </div>
+          </div>
+          <pre id="console-code" class="console-code"># Python Learning Practice: Smart Temp Alert Logic
+def check_temperature(temp_c):
+    if temp_c >= 35.0:
+        return "STATUS: HIGH TEMP -> Cooling Fan ON"
+    elif temp_c >= 28.0:
+        return "STATUS: WARM -> Monitor Actively"
+    return "STATUS: NORMAL -> System Idle"
+
+readings = [26.4, 30.2, 36.8]
+for r in readings:
+    print(f"{r}°C  |  {check_temperature(r)}")</pre>
+          <div id="console-output" class="console-output">
+            &gt; Ready. Click "Run Demo" to simulate output from my learning notebook.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ==================================================================
+         4. LEARNING JOURNEY TIMELINE
+         ================================================================== -->
+    <section id="journey" class="cyber-section">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <div class="section-eyebrow"><span class="eyebrow-dot"></span>03 // Evolution Roadmap</div>
+          <h2 class="section-title">Learning <span class="gradient-text">Journey</span></h2>
+          <p class="section-subtitle">
+            An interactive timeline tracing my growth from curious beginner to aspiring embedded &amp; intelligent technology professional. Click any milestone to expand details.
+          </p>
+        </div>
+
+        <div id="cyber-timeline" class="cyber-timeline">
+          <div id="timeline-progress-line" class="timeline-progress-line" aria-hidden="true"></div>
+
+          <!-- Milestone 1 -->
+          <div class="timeline-row left reveal-up">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="timeline-col timeline-col-card">
+              <div class="glass-card timeline-card">
+                <div class="glass-card-inner">
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <span class="timeline-phase">Phase 01 • Spark</span>
+                    <i class="bi bi-plus-circle text-cyan tl-expand-icon"></i>
+                  </div>
+                  <h3 class="font-heading fw-bold text-white fs-5 mb-2">Discovering How Technology Works</h3>
+                  <p class="text-secondary-cyber small mb-0">Developed a strong curiosity for computers, electronics, and how software logic controls everyday smart gadgets.</p>
+                  <div class="timeline-card-extra text-secondary-cyber small">
+                    <span class="text-cyan font-mono">Key Takeaway:</span> Chose to pursue B.Tech to gain structured engineering knowledge connecting both hardware and software worlds.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="timeline-col timeline-col-spacer"></div>
+          </div>
+
+          <!-- Milestone 2 -->
+          <div class="timeline-row right reveal-up">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="timeline-col timeline-col-spacer"></div>
+            <div class="timeline-col timeline-col-card">
+              <div class="glass-card timeline-card">
+                <div class="glass-card-inner">
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <span class="timeline-phase">Phase 02 • First Year B.Tech</span>
+                    <i class="bi bi-plus-circle text-cyan tl-expand-icon"></i>
+                  </div>
+                  <h3 class="font-heading fw-bold text-white fs-5 mb-2">Joined Malla Reddy Deemed to be University</h3>
+                  <p class="text-secondary-cyber small mb-0">Started my undergraduate engineering journey at MRDU, exploring core engineering principles and campus tech culture.</p>
+                  <div class="timeline-card-extra text-secondary-cyber small">
+                    <span class="text-cyan font-mono">Current Milestone:</span> Building discipline, study habits, and a clear technical direction early in Year 1.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Milestone 3 -->
+          <div class="timeline-row left reveal-up">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="timeline-col timeline-col-card">
+              <div class="glass-card timeline-card">
+                <div class="glass-card-inner">
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <span class="timeline-phase">Phase 03 • Active Now</span>
+                    <i class="bi bi-plus-circle text-cyan tl-expand-icon"></i>
+                  </div>
+                  <h3 class="font-heading fw-bold text-white fs-5 mb-2">Python Fundamentals &amp; Logic Building</h3>
+                  <p class="text-secondary-cyber small mb-0">Practicing variables, data types, conditionals, loops, and functions to sharpen structured problem-solving.</p>
+                  <div class="timeline-card-extra text-secondary-cyber small">
+                    <span class="text-cyan font-mono">Hands-On Focus:</span> Writing small CLI programs and tracing logic step by step before writing code.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="timeline-col timeline-col-spacer"></div>
+          </div>
+
+          <!-- Milestone 4 -->
+          <div class="timeline-row right reveal-up">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="timeline-col timeline-col-spacer"></div>
+            <div class="timeline-col timeline-col-card">
+              <div class="glass-card timeline-card">
+                <div class="glass-card-inner">
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <span class="timeline-phase">Phase 04 • Active Now</span>
+                    <i class="bi bi-plus-circle text-cyan tl-expand-icon"></i>
+                  </div>
+                  <h3 class="font-heading fw-bold text-white fs-5 mb-2">Data Structures &amp; Algorithms</h3>
+                  <p class="text-secondary-cyber small mb-0">Stepping into arrays, lists, stacks, queues, linked lists, searching, and sorting for stronger algorithmic foundations.</p>
+                  <div class="timeline-card-extra text-secondary-cyber small">
+                    <span class="text-cyan font-mono">Goal:</span> Gain clear visual intuition for how memory, efficiency, and step counts affect every program.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Milestone 5 -->
+          <div class="timeline-row left reveal-up">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="timeline-col timeline-col-card">
+              <div class="glass-card timeline-card">
+                <div class="glass-card-inner">
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <span class="timeline-phase">Phase 05 • Primary Track</span>
+                    <i class="bi bi-plus-circle text-cyan tl-expand-icon"></i>
+                  </div>
+                  <h3 class="font-heading fw-bold text-white fs-5 mb-2">Embedded Systems &amp; Hardware Labs</h3>
+                  <p class="text-secondary-cyber small mb-0">Exploring microcontrollers, sensors, electronic components, and how code drives smart physical devices.</p>
+                  <div class="timeline-card-extra text-secondary-cyber small">
+                    <span class="text-cyan font-mono">Next Experiments:</span> LED/sensor interfacing, OLED status displays, and simple home/desk automation prototypes.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="timeline-col timeline-col-spacer"></div>
+          </div>
+
+          <!-- Milestone 6 -->
+          <div class="timeline-row right reveal-up">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="timeline-col timeline-col-spacer"></div>
+            <div class="timeline-col timeline-col-card">
+              <div class="glass-card timeline-card">
+                <div class="glass-card-inner">
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <span class="timeline-phase">Phase 06 • Future Horizon</span>
+                    <i class="bi bi-plus-circle text-cyan tl-expand-icon"></i>
+                  </div>
+                  <h3 class="font-heading fw-bold text-white fs-5 mb-2">Technology Developer &amp; Innovator</h3>
+                  <p class="text-secondary-cyber small mb-0">Growing into a skilled engineer who designs reliable, intelligent hardware-software systems solving real-world problems.</p>
+                  <div class="timeline-card-extra text-secondary-cyber small">
+                    <span class="text-cyan font-mono">Vision:</span> Contribute to impactful smart electronics, embedded automation, and next-generation technology solutions.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ==================================================================
+         5. PROJECTS SECTION
+         ================================================================== -->
+    <section id="projects" class="cyber-section">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-4 mb-5 reveal-up">
+          <div>
+            <div class="section-eyebrow"><span class="eyebrow-dot"></span>04 // Project Archive</div>
+            <h2 class="section-title mb-2">Projects &amp; <span class="gradient-text">Prototypes</span></h2>
+            <p class="section-subtitle">
+              A transparent showcase of my completed foundational builds, active learning experiments, and upcoming hardware-software concepts.
+            </p>
+          </div>
+          <div class="filter-pills" role="group" aria-label="Filter projects by status">
+            <button type="button" class="filter-btn active" data-filter="all">All</button>
+            <button type="button" class="filter-btn" data-filter="completed">Completed</button>
+            <button type="button" class="filter-btn" data-filter="ongoing">Ongoing</button>
+            <button type="button" class="filter-btn" data-filter="upcoming">Upcoming</button>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <!-- Completed 1 -->
+          <div class="col-md-6 col-lg-4 project-item reveal-up" data-status="completed">
+            <div class="glass-card tilt-card hud-corners project-card">
+              <div class="glass-card-inner d-flex flex-column h-100">
+                <div class="project-banner">
+                  <i class="bi bi-terminal-split"></i>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="status-chip status-completed"><span class="status-dot"></span>Completed</span>
+                  <span class="font-mono text-muted-cyber small">PRJ-01</span>
+                </div>
+                <h3 class="font-heading fw-bold text-white fs-5 mb-2">Python Logic &amp; CLI Toolkit</h3>
+                <p class="text-secondary-cyber small mb-3 flex-grow-1">
+                  Collection of beginner Python scripts practicing conditionals, loops, functions, input validation, and algorithmic thinking.
+                </p>
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                  <span class="tech-tag">Python</span>
+                  <span class="tech-tag">Functions</span>
+                  <span class="tech-tag">CLI</span>
+                </div>
+                <button type="button" class="btn-cyber-ghost w-100 py-2" data-project-modal="cli-toolkit">
+                  <i class="bi bi-info-circle"></i> View Specs
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Completed 2 -->
+          <div class="col-md-6 col-lg-4 project-item reveal-up" data-status="completed">
+            <div class="glass-card tilt-card hud-corners project-card">
+              <div class="glass-card-inner d-flex flex-column h-100">
+                <div class="project-banner">
+                  <i class="bi bi-window-stack"></i>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="status-chip status-completed"><span class="status-dot"></span>Completed</span>
+                  <span class="font-mono text-muted-cyber small">PRJ-02</span>
+                </div>
+                <h3 class="font-heading fw-bold text-white fs-5 mb-2">Futuristic Animated Portfolio</h3>
+                <p class="text-secondary-cyber small mb-3 flex-grow-1">
+                  Black-themed cyber-tech portfolio with a cinematic CS monogram intro, Three.js starfield, GSAP animations, and interactive lab.
+                </p>
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                  <span class="tech-tag">HTML5/CSS3</span>
+                  <span class="tech-tag">Bootstrap 5</span>
+                  <span class="tech-tag">GSAP</span>
+                  <span class="tech-tag">Three.js</span>
+                </div>
+                <button type="button" class="btn-cyber-ghost w-100 py-2" data-project-modal="portfolio-site">
+                  <i class="bi bi-info-circle"></i> View Specs
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ongoing 1 -->
+          <div class="col-md-6 col-lg-4 project-item reveal-up" data-status="ongoing">
+            <div class="glass-card tilt-card hud-corners project-card">
+              <div class="glass-card-inner d-flex flex-column h-100">
+                <div class="project-banner">
+                  <i class="bi bi-diagram-3-fill"></i>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="status-chip status-ongoing"><span class="status-dot"></span>Ongoing</span>
+                  <span class="font-mono text-muted-cyber small">PRJ-03</span>
+                </div>
+                <h3 class="font-heading fw-bold text-white fs-5 mb-2">DSA Practice &amp; Problem Log</h3>
+                <p class="text-secondary-cyber small mb-3 flex-grow-1">
+                  Structured practice repository implementing arrays, stacks, queues, linked lists, searching, and sorting with step-by-step traces.
+                </p>
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                  <span class="tech-tag">Python</span>
+                  <span class="tech-tag">Stacks</span>
+                  <span class="tech-tag">Sorting</span>
+                </div>
+                <button type="button" class="btn-cyber-ghost w-100 py-2" data-project-modal="dsa-notes">
+                  <i class="bi bi-info-circle"></i> View Specs
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ongoing 2 -->
+          <div class="col-md-6 col-lg-4 project-item reveal-up" data-status="ongoing">
+            <div class="glass-card tilt-card hud-corners project-card">
+              <div class="glass-card-inner d-flex flex-column h-100">
+                <div class="project-banner">
+                  <i class="bi bi-cpu"></i>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="status-chip status-ongoing"><span class="status-dot"></span>Ongoing</span>
+                  <span class="font-mono text-muted-cyber small">PRJ-04</span>
+                </div>
+                <h3 class="font-heading fw-bold text-white fs-5 mb-2">LED &amp; Sensor Prototyping Series</h3>
+                <p class="text-secondary-cyber small mb-3 flex-grow-1">
+                  Beginner hardware experiments studying digital/analog I/O, breadboard wiring, resistors, LEDs, and sensor readings.
+                </p>
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                  <span class="tech-tag">Microcontrollers</span>
+                  <span class="tech-tag">Sensors</span>
+                  <span class="tech-tag">GPIO</span>
+                </div>
+                <button type="button" class="btn-cyber-ghost w-100 py-2" data-project-modal="sensor-lab">
+                  <i class="bi bi-info-circle"></i> View Specs
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Upcoming 1 -->
+          <div class="col-md-6 col-lg-4 project-item reveal-up" data-status="upcoming">
+            <div class="glass-card tilt-card hud-corners project-card">
+              <div class="glass-card-inner d-flex flex-column h-100">
+                <div class="project-banner">
+                  <i class="bi bi-thermometer-half"></i>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="status-chip status-upcoming"><span class="status-dot"></span>Upcoming</span>
+                  <span class="font-mono text-muted-cyber small">PRJ-05</span>
+                </div>
+                <h3 class="font-heading fw-bold text-white fs-5 mb-2">Smart Environment Monitor</h3>
+                <p class="text-secondary-cyber small mb-3 flex-grow-1">
+                  Planned microcontroller build reading temperature, humidity, and air quality with live OLED readout and threshold alerts.
+                </p>
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                  <span class="tech-tag">ESP32</span>
+                  <span class="tech-tag">I2C OLED</span>
+                  <span class="tech-tag">Sensors</span>
+                </div>
+                <button type="button" class="btn-cyber-ghost w-100 py-2" data-project-modal="env-monitor">
+                  <i class="bi bi-info-circle"></i> View Specs
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Upcoming 2 -->
+          <div class="col-md-6 col-lg-4 project-item reveal-up" data-status="upcoming">
+            <div class="glass-card tilt-card hud-corners project-card">
+              <div class="glass-card-inner d-flex flex-column h-100">
+                <div class="project-banner">
+                  <i class="bi bi-lamp"></i>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="status-chip status-upcoming"><span class="status-dot"></span>Upcoming</span>
+                  <span class="font-mono text-muted-cyber small">PRJ-06</span>
+                </div>
+                <h3 class="font-heading fw-bold text-white fs-5 mb-2">Automated Desk Assistant Node</h3>
+                <p class="text-secondary-cyber small mb-3 flex-grow-1">
+                  Future automation prototype combining LDR light sensing and ultrasonic proximity detection to control ambient lighting smartly.
+                </p>
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                  <span class="tech-tag">PWM</span>
+                  <span class="tech-tag">Ultrasonic</span>
+                  <span class="tech-tag">Automation</span>
+                </div>
+                <button type="button" class="btn-cyber-ghost w-100 py-2" data-project-modal="desk-node">
+                  <i class="bi bi-info-circle"></i> View Specs
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ==================================================================
+         6. EMBEDDED SYSTEMS LAB
+         ================================================================== -->
+    <section id="lab" class="cyber-section">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <div class="section-eyebrow"><span class="eyebrow-dot"></span>05 // Hardware-Software Lab</div>
+          <h2 class="section-title">Embedded Systems <span class="gradient-text">Lab</span></h2>
+          <p class="section-subtitle">
+            An interactive conceptual workstation showcasing the microcontroller architecture, sensor interfaces, and future automation experiments I am actively exploring.
+          </p>
+        </div>
+
+        <div class="row g-4 align-items-stretch mb-4">
+          <!-- Interactive MCU Board Explorer -->
+          <div class="col-lg-7 reveal-up">
+            <div class="glass-card hud-corners lab-board-wrap h-100">
+              <div class="glass-card-inner">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                  <span class="font-mono text-cyan small text-uppercase">Interactive Concept Schematic // Click Any Block</span>
+                  <span class="status-chip status-learning"><span class="status-dot"></span>MCU Explorer</span>
+                </div>
+
+                <svg class="mcu-svg" viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive microcontroller block diagram">
+                  <!-- PCB Background Border -->
+                  <rect x="12" y="12" width="616" height="336" rx="18" fill="rgba(2,7,14,0.8)" stroke="rgba(0,240,255,0.22)" stroke-width="1.5" stroke-dasharray="6 4" />
+
+                  <!-- Connecting Traces -->
+                  <path class="mcu-trace" d="M180 86 H250 V142" />
+                  <path class="mcu-trace-pulse" d="M180 86 H250 V142" />
+
+                  <path class="mcu-trace" d="M180 180 H245" />
+                  <path class="mcu-trace-pulse" d="M180 180 H245" />
+
+                  <path class="mcu-trace" d="M180 274 H250 V218" />
+                  <path class="mcu-trace-pulse" d="M180 274 H250 V218" />
+
+                  <path class="mcu-trace" d="M460 86 H390 V142" />
+                  <path class="mcu-trace-pulse" d="M460 86 H390 V142" />
+
+                  <path class="mcu-trace" d="M460 180 H395" />
+                  <path class="mcu-trace-pulse" d="M460 180 H395" />
+
+                  <path class="mcu-trace" d="M460 274 H390 V218" />
+                  <path class="mcu-trace-pulse" d="M460 274 H390 V218" />
+
+                  <!-- Left Nodes -->
+                  <g class="mcu-node" data-mcu="gpio" tabindex="0" role="button" aria-label="GPIO Pins">
+                    <rect class="node-box" x="38" y="54" width="142" height="64" rx="12" />
+                    <text x="109" y="81" text-anchor="middle" fill="#00f0ff" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">GPIO PINS</text>
+                    <text x="109" y="100" text-anchor="middle" fill="#9bb0c7" font-family="Inter, sans-serif" font-size="10">Digital I/O &amp; LEDs</text>
+                  </g>
+
+                  <g class="mcu-node" data-mcu="adc" tabindex="0" role="button" aria-label="ADC and Sensors">
+                    <rect class="node-box" x="38" y="148" width="142" height="64" rx="12" />
+                    <text x="109" y="175" text-anchor="middle" fill="#00f0ff" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">ADC / SENSORS</text>
+                    <text x="109" y="194" text-anchor="middle" fill="#9bb0c7" font-family="Inter, sans-serif" font-size="10">Temp • LDR • Gas</text>
+                  </g>
+
+                  <g class="mcu-node" data-mcu="power" tabindex="0" role="button" aria-label="Power Rail">
+                    <rect class="node-box" x="38" y="242" width="142" height="64" rx="12" />
+                    <text x="109" y="269" text-anchor="middle" fill="#00f0ff" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">POWER RAIL</text>
+                    <text x="109" y="288" text-anchor="middle" fill="#9bb0c7" font-family="Inter, sans-serif" font-size="10">3.3V / 5V • GND</text>
+                  </g>
+
+                  <!-- Center CPU Core -->
+                  <g class="mcu-node active" data-mcu="cpu" tabindex="0" role="button" aria-label="Microcontroller CPU Core">
+                    <rect class="node-box" x="245" y="114" width="150" height="132" rx="16" />
+                    <rect x="259" y="128" width="122" height="104" rx="10" fill="rgba(0,240,255,0.06)" stroke="rgba(0,240,255,0.3)" stroke-width="1" />
+                    <text x="320" y="170" text-anchor="middle" fill="#ffffff" font-family="Orbitron, sans-serif" font-size="15" font-weight="700">MCU</text>
+                    <text x="320" y="190" text-anchor="middle" fill="#00f0ff" font-family="JetBrains Mono, monospace" font-size="10">CPU CORE</text>
+                    <text x="320" y="210" text-anchor="middle" fill="#9bb0c7" font-family="JetBrains Mono, monospace" font-size="9">LOGIC • FLASH • RAM</text>
+                  </g>
+
+                  <!-- Right Nodes -->
+                  <g class="mcu-node" data-mcu="pwm" tabindex="0" role="button" aria-label="PWM and Actuators">
+                    <rect class="node-box" x="460" y="54" width="142" height="64" rx="12" />
+                    <text x="531" y="81" text-anchor="middle" fill="#00f0ff" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">PWM OUTPUT</text>
+                    <text x="531" y="100" text-anchor="middle" fill="#9bb0c7" font-family="Inter, sans-serif" font-size="10">Motors • Servos</text>
+                  </g>
+
+                  <g class="mcu-node" data-mcu="comms" tabindex="0" role="button" aria-label="Communication Buses">
+                    <rect class="node-box" x="460" y="148" width="142" height="64" rx="12" />
+                    <text x="531" y="175" text-anchor="middle" fill="#00f0ff" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">SERIAL BUSES</text>
+                    <text x="531" y="194" text-anchor="middle" fill="#9bb0c7" font-family="Inter, sans-serif" font-size="10">UART • I2C • SPI</text>
+                  </g>
+
+                  <!-- Output status box bottom-right -->
+                  <rect x="460" y="242" width="142" height="64" rx="12" fill="rgba(0,230,168,0.06)" stroke="rgba(0,230,168,0.34)" stroke-width="1.3" />
+                  <circle cx="484" cy="274" r="5" fill="#00e6a8" />
+                  <text x="540" y="270" text-anchor="middle" fill="#00e6a8" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">LAB CONCEPT</text>
+                  <text x="540" y="286" text-anchor="middle" fill="#9bb0c7" font-family="Inter, sans-serif" font-size="9.5">Interactive Mode</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Inspector + Simulated Waveform Feed -->
+          <div class="col-lg-5 reveal-up">
+            <div class="glass-card hud-corners lab-info-panel">
+              <div class="glass-card-inner mb-4">
+                <div id="lab-info-tag" class="font-mono text-cyan small mb-2">SUBSYSTEM 01 • CORE</div>
+                <h3 id="lab-info-title" class="font-heading fw-bold text-white fs-4 mb-2">Microcontroller CPU Core</h3>
+                <p id="lab-info-desc" class="text-secondary-cyber small mb-3">
+                  The central brain executing stored firmware instructions sequentially — fetching, decoding, and running control logic, loops, and conditional checks directly on silicon.
+                </p>
+                <div class="p-3 rounded-3 mb-3" style="background: rgba(0, 240, 255, 0.06); border: 1px solid rgba(0, 240, 255, 0.18);">
+                  <div class="font-mono text-cyan" style="font-size: 0.68rem; letter-spacing: 0.12em;">WHAT I AM LEARNING</div>
+                  <div id="lab-info-learning" class="text-white small mt-1">
+                    Mapping Python control-flow thinking to real-time embedded execution loops (setup/loop).
+                  </div>
+                </div>
+                <div class="font-mono text-muted-cyber small">
+                  INTERFACE: <span id="lab-info-pins" class="text-cyan">Clock • ALU • Flash • SRAM</span>
+                </div>
+              </div>
+
+              <!-- Simulated Sensor Waveform Deck -->
+              <div class="glass-card-inner pt-3 border-top border-secondary border-opacity-25">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="font-mono text-cyan" style="font-size: 0.68rem; letter-spacing: 0.1em;">SIMULATED SENSOR FEED • DEMO</span>
+                  <button type="button" id="tele-toggle-btn" class="console-tab py-1 px-2">
+                    <i class="bi bi-pause-fill me-1"></i>Pause Feed
+                  </button>
+                </div>
+                <canvas id="telemetry-canvas" class="telemetry-canvas mb-3"></canvas>
+                <div class="row g-2">
+                  <div class="col-4">
+                    <div class="telemetry-stat text-center">
+                      <div class="font-mono text-muted-cyber" style="font-size: 0.62rem;">TEMP</div>
+                      <div id="tele-temp" class="font-mono text-cyan fw-semibold small">27.4 °C</div>
+                    </div>
+                  </div>
+                  <div class="col-4">
+                    <div class="telemetry-stat text-center">
+                      <div class="font-mono text-muted-cyber" style="font-size: 0.62rem;">LIGHT</div>
+                      <div id="tele-ldr" class="font-mono text-blue fw-semibold small">620 lx</div>
+                    </div>
+                  </div>
+                  <div class="col-4">
+                    <div class="telemetry-stat text-center">
+                      <div class="font-mono text-muted-cyber" style="font-size: 0.62rem;">RANGE</div>
+                      <div id="tele-dist" class="font-mono text-emerald fw-semibold small">24.0 cm</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Future Hardware Experiments Strip -->
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3 reveal-up">
+            <div class="glass-card tilt-card lab-concept-card">
+              <div class="glass-card-inner">
+                <div class="icon-box mb-3"><i class="bi bi-speedometer2"></i></div>
+                <h4 class="font-heading fw-semibold text-white fs-6 mb-2">Sensor Interfacing</h4>
+                <p class="text-secondary-cyber small mb-0">Connecting temperature, light (LDR), ultrasonic, and motion sensors to read physical environments.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3 reveal-up">
+            <div class="glass-card tilt-card lab-concept-card">
+              <div class="glass-card-inner">
+                <div class="icon-box mb-3"><i class="bi bi-sliders"></i></div>
+                <h4 class="font-heading fw-semibold text-white fs-6 mb-2">PWM &amp; Actuators</h4>
+                <p class="text-secondary-cyber small mb-0">Exploring pulse-width modulation to smoothly control LED brightness, servo motors, and buzzers.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3 reveal-up">
+            <div class="glass-card tilt-card lab-concept-card">
+              <div class="glass-card-inner">
+                <div class="icon-box mb-3"><i class="bi bi-house-gear"></i></div>
+                <h4 class="font-heading fw-semibold text-white fs-6 mb-2">Smart Automation</h4>
+                <p class="text-secondary-cyber small mb-0">Designing rule-based mini systems that react automatically to light, distance, and temperature changes.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3 reveal-up">
+            <div class="glass-card tilt-card lab-concept-card">
+              <div class="glass-card-inner">
+                <div class="icon-box mb-3"><i class="bi bi-diagram-2"></i></div>
+                <h4 class="font-heading fw-semibold text-white fs-6 mb-2">Intelligent Systems</h4>
+                <p class="text-secondary-cyber small mb-0">Long-term curiosity in combining Python data processing with compact embedded hardware at the edge.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ==================================================================
+         7. GOALS & VISION
+         ================================================================== -->
+    <section id="vision" class="cyber-section">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <div class="section-eyebrow"><span class="eyebrow-dot"></span>06 // Future Direction</div>
+          <h2 class="section-title">Goals &amp; <span class="gradient-text">Vision</span></h2>
+          <p class="section-subtitle">
+            My ambition is to become a skilled technology developer who bridges intelligent software and dependable embedded hardware to build meaningful real-world solutions.
+          </p>
+        </div>
+
+        <div class="row g-4 mb-5">
+          <div class="col-lg-4 reveal-up">
+            <div class="glass-card tilt-card hud-corners vision-card">
+              <div class="glass-card-inner">
+                <div class="vision-step-num">01</div>
+                <span class="font-mono text-cyan small text-uppercase">Near-Term • Year 1–2</span>
+                <h3 class="font-heading fw-bold text-white fs-4 mt-2 mb-3">Master the Fundamentals</h3>
+                <p class="text-secondary-cyber small mb-0">
+                  Gain strong command of Python programming, core Data Structures &amp; Algorithms, digital electronics, and hands-on microcontroller basics through consistent daily practice.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 reveal-up">
+            <div class="glass-card tilt-card hud-corners vision-card">
+              <div class="glass-card-inner">
+                <div class="vision-step-num">02</div>
+                <span class="font-mono text-cyan small text-uppercase">Mid-Term • Year 3–4</span>
+                <h3 class="font-heading fw-bold text-white fs-4 mt-2 mb-3">Build Real-World Prototypes</h3>
+                <p class="text-secondary-cyber small mb-0">
+                  Participate in hackathons, campus labs, and internships — developing complete smart devices that combine sensors, firmware, APIs, and intelligent automation.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 reveal-up">
+            <div class="glass-card tilt-card hud-corners vision-card">
+              <div class="glass-card-inner">
+                <div class="vision-step-num">03</div>
+                <span class="font-mono text-cyan small text-uppercase">Long-Term • Beyond</span>
+                <h3 class="font-heading fw-bold text-white fs-4 mt-2 mb-3">Create Intelligent Technology</h3>
+                <p class="text-secondary-cyber small mb-0">
+                  Contribute as a versatile technology developer creating practical, efficient, and human-centered electronic and software solutions for the future.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card manifesto-banner reveal-up">
+          <div class="glass-card-inner">
+            <div class="font-mono text-cyan small letter-spacing mb-2" style="letter-spacing: 0.22em;">// PERSONAL TAGLINE</div>
+            <div class="manifesto-quote gradient-text">
+              "Exploring Technology. Building Intelligence. Creating the Future."
+            </div>
+            <p class="text-secondary-cyber small mb-0">
+              — C Shivakumar • First-Year B.Tech Undergraduate, Malla Reddy Deemed to be University (MRDU)
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ==================================================================
+         8. CONTACT SECTION
+         ================================================================== -->
+    <section id="contact" class="cyber-section">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <div class="section-eyebrow"><span class="eyebrow-dot"></span>07 // Establish Connection</div>
+          <h2 class="section-title">Get In <span class="gradient-text">Touch</span></h2>
+          <p class="section-subtitle">
+            Open to connecting with fellow learners, mentors, faculty, and builders passionate about Python, Data Structures, and Embedded Systems.
+          </p>
+        </div>
+
+        <div class="row g-4 align-items-stretch">
+          <div class="col-lg-5 reveal-up">
+            <div class="glass-card hud-corners p-4 h-100 d-flex flex-column justify-content-between">
+              <div class="glass-card-inner">
+                <div class="font-mono text-cyan small text-uppercase mb-3">Direct Channels</div>
+                <div class="d-grid gap-3 mb-4">
+                  <a href="mailto:shivamudhiraj3980@gmail.com" data-copy-email="shivamudhiraj3980@gmail.com" class="contact-channel text-decoration-none">
+                    <div class="icon-box flex-shrink-0"><i class="bi bi-envelope"></i></div>
+                    <div>
+                      <div class="font-mono text-muted-cyber" style="font-size: 0.68rem;">EMAIL (CLICK TO COPY)</div>
+                      <div class="fw-medium">shivamudhiraj3980@gmail.com</div>
+                    </div>
+                  </a>
+
+                  <a href="https://github.com/shivamudhiraj3980-byte" target="_blank" rel="noopener noreferrer" class="contact-channel text-decoration-none">
+                    <div class="icon-box flex-shrink-0"><i class="bi bi-github"></i></div>
+                    <div>
+                      <div class="font-mono text-muted-cyber" style="font-size: 0.68rem;">GITHUB</div>
+                      <div class="fw-medium">github.com/shivamudhiraj3980-byte</div>
+                    </div>
+                  </a>
+
+                  <a href="https://www.linkedin.com/in/c-shiva-kumar-b7a9b7448" target="_blank" rel="noopener noreferrer" class="contact-channel text-decoration-none">
+                    <div class="icon-box flex-shrink-0"><i class="bi bi-linkedin"></i></div>
+                    <div>
+                      <div class="font-mono text-muted-cyber" style="font-size: 0.68rem;">LINKEDIN</div>
+                      <div class="fw-medium">linkedin.com/in/c-shiva-kumar-b7a9b7448</div>
+                    </div>
+                  </a>
+
+                  <div class="contact-channel">
+                    <div class="icon-box flex-shrink-0"><i class="bi bi-geo-alt"></i></div>
+                    <div>
+                      <div class="font-mono text-muted-cyber" style="font-size: 0.68rem;">UNIVERSITY</div>
+                      <div class="fw-medium">Malla Reddy Deemed to be University (MRDU)</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="glass-card-inner pt-3 border-top border-secondary border-opacity-25">
+                <div class="font-mono text-muted-cyber small">
+                  <i class="bi bi-check-circle text-emerald me-1"></i>
+                  Always happy to connect with students, mentors, and tech builders.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7 reveal-up">
+            <div class="glass-card hud-corners p-4 p-md-5 h-100">
+              <div class="glass-card-inner">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                  <span class="font-mono text-cyan small text-uppercase">Signal Transmission Console</span>
+                  <span class="status-chip status-ongoing"><span class="status-dot"></span>Online</span>
+                </div>
+
+                <form id="cyber-contact-form" novalidate>
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label for="c-name" class="cyber-label">Your Name</label>
+                      <input type="text" id="c-name" class="cyber-input" placeholder="Enter your name" required />
+                    </div>
+                    <div class="col-md-6">
+                      <label for="c-email" class="cyber-label">Email Address</label>
+                      <input type="email" id="c-email" class="cyber-input" placeholder="you@example.com" required />
+                    </div>
+                    <div class="col-12">
+                      <label for="c-topic" class="cyber-label">Topic</label>
+                      <select id="c-topic" class="cyber-input">
+                        <option value="Embedded Systems Collaboration">Embedded Systems &amp; Hardware Ideas</option>
+                        <option value="Python / DSA Study">Python &amp; Data Structures Discussion</option>
+                        <option value="Student Project">Academic / Student Project</option>
+                        <option value="Mentorship / Networking">Mentorship &amp; Networking</option>
+                      </select>
+                    </div>
+                    <div class="col-12">
+                      <label for="c-message" class="cyber-label">Message</label>
+                      <textarea id="c-message" rows="4" class="cyber-input" placeholder="Share your idea, question, or greeting..." required></textarea>
+                    </div>
+                    <div class="col-12">
+                      <div id="form-status-box" class="form-status-box"></div>
+                    </div>
+                    <div class="col-12 pt-1">
+                      <button id="contact-submit-btn" type="submit" class="btn-cyber-primary w-100">
+                        <i class="bi bi-send"></i> Transmit Message
+                      </button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         FOOTER
+         ================================================================== -->
+    <footer class="cyber-footer">
+      <div class="container">
+        <div class="row align-items-center g-3">
+          <div class="col-md-6 text-center text-md-start">
+            <div class="font-display fw-bold text-white fs-6 mb-1">C SHIVAKUMAR</div>
+            <div class="font-mono text-muted-cyber small">
+              Exploring Technology. Building Intelligence. Creating the Future.
+            </div>
+          </div>
+          <div class="col-md-6 text-center text-md-end">
+            <div class="d-inline-flex align-items-center gap-3 flex-wrap justify-content-center justify-content-md-end">
+              <button id="footer-replay-btn" type="button" class="replay-intro-btn">
+                <i class="bi bi-arrow-counterclockwise"></i> Replay Intro
+              </button>
+              <span class="font-mono text-muted-cyber small">&copy; 2026 C Shivakumar • MRDU</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ======================================================================
+       PROJECT SPECIFICATION MODAL
+       ====================================================================== -->
+  <div class="modal fade cyber-modal" id="projectModal" tabindex="-1" aria-labelledby="pm-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header px-4 pt-4 pb-3">
+          <div>
+            <span id="pm-status" class="status-chip status-ongoing mb-2"><span class="status-dot"></span>Status</span>
+            <h3 id="pm-title" class="modal-title font-heading fw-bold text-white fs-4">Project Title</h3>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body px-4 py-3">
+          <p id="pm-summary" class="text-secondary-cyber mb-4"></p>
+          <div class="font-mono text-cyan small text-uppercase mb-2">Key Focus &amp; Learning Highlights</div>
+          <ul id="pm-highlights" class="list-unstyled text-primary small mb-4"></ul>
+          <div class="font-mono text-cyan small text-uppercase mb-2">Technology &amp; Concepts</div>
+          <div id="pm-stack" class="d-flex flex-wrap gap-2"></div>
+        </div>
+        <div class="modal-footer px-4 pb-4 pt-2">
+          <button type="button" class="btn-cyber-ghost py-2 px-4" data-bs-dismiss="modal">Close Panel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to top & Toast -->
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="Scroll back to top">
+    <i class="bi bi-arrow-up"></i>
+  </button>
+  <div id="cyber-toast" class="cyber-toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts: Bootstrap 5, GSAP + ScrollTrigger, Three.js, Portfolio Modules -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+
+  <script src="js/background.js"></script>
+  <script src="js/intro.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
